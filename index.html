@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Max — Générateur de QR Codes Néo-Brutaliste</title>
+    <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-container">
+            <h1 class="logo">QR <span>MAX</span></h1>
+            <button id="theme-toggle" class="brutal-btn mini">🌓</button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="control-panel brutal-card">
+            <h2 class="panel-title">Personnalisation</h2>
+            
+            <form id="qr-form">
+                <div class="form-group">
+                    <label for="qr-text">1. Lien ou Texte</label>
+                    <input type="text" id="qr-text" placeholder="https://maxence-dardenne.github.io" required class="brutal-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="dots-type">2. Forme des points</label>
+                    <select id="dots-type" class="brutal-select">
+                        <option value="square">Carré classique</option>
+                        <option value="dots">Points ronds</option>
+                        <option value="rounded">Angles arrondis</option>
+                        <option value="extra-rounded">Arrondi fluide</option>
+                        <option value="classy">Lignes élégantes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="dots-color">3. Couleur du QR Code</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="dots-color" value="#0066FF" class="brutal-color">
+                        <span class="color-value">#0066FF</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="corners-type">4. Forme des yeux (Coins)</label>
+                    <select id="corners-type" class="brutal-select">
+                        <option value="square">Carré</option>
+                        <option value="dot">Arrondi</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="qr-logo">5. Ajouter un Logo (Optionnel)</label>
+                    <input type="file" id="qr-logo" accept="image/*" class="brutal-file">
+                </div>
+            </form>
+        </section>
+
+        <section class="preview-panel">
+            <div class="preview-wrapper brutal-card">
+                <div id="qr-preview"></div>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="download-png" class="brutal-btn action-btn src-png">Télécharger PNG</button>
+                <button id="download-svg" class="brutal-btn action-btn src-svg">Exporter SVG</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

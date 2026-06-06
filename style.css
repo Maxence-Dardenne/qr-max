@@ -1,0 +1,206 @@
+:root {
+  --bg: #F4EFE4;
+  --text: #0F0D0B;
+  --primary: #0066FF;
+  --primary-light: #E6F0FF;
+  --accent: #FFD000;
+  --card-bg: #FFFFFF;
+  --border-size: 5px;
+}
+
+[data-theme="dark"] {
+  --bg: #121212;
+  --text: #F4EFE4;
+  --primary: #FF4500;
+  --primary-light: #33140A;
+  --accent: #FF2070;
+  --card-bg: #1E1E1E;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  padding: 40px 20px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.header-container {
+  max-width: 1100px;
+  margin: 0 auto 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.main-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+}
+
+@media (max-width: 850px) {
+  .main-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Éléments Brutalistes */
+.brutal-card {
+  background: var(--card-bg);
+  border: var(--border-size) solid var(--text);
+  padding: 30px;
+  box-shadow: 10px 10px 0px 0px var(--text);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.panel-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.brutal-input, .brutal-select, .brutal-file {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  background: var(--card-bg);
+  color: var(--text);
+  border: 3px solid var(--text);
+  box-shadow: 4px 4px 0px 0px var(--text);
+  outline: none;
+}
+
+.brutal-input:focus, .brutal-select:focus {
+  background: var(--primary-light);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px var(--text);
+}
+
+.color-picker-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.brutal-color {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 50px;
+  height: 50px;
+  background-color: transparent;
+  border: 3px solid var(--text);
+  box-shadow: 3px 3px 0px 0px var(--text);
+  cursor: pointer;
+}
+
+.brutal-color::-webkit-color-swatch {
+  border: none;
+}
+
+.color-value {
+  font-family: monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Zone de prévisualisation & Boutons */
+.preview-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.preview-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 340px;
+  background: #FFFFFF; /* Fond blanc persistant pour la lisibilité du QR */
+}
+
+/* Forcer le conteneur interne du QR à respecter les proportions */
+#qr-preview canvas, #qr-preview svg {
+  max-width: 100%;
+  height: auto !important;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.brutal-btn {
+  flex: 1;
+  padding: 16px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  text-transform: uppercase;
+  background: var(--accent);
+  color: #0F0D0B;
+  border: 3px solid #0F0D0B;
+  box-shadow: 5px 5px 0px 0px #0F0D0B;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.brutal-btn.mini {
+  flex: none;
+  width: 45px;
+  height: 45px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.brutal-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0px 0px #0F0D0B;
+}
+
+.brutal-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px 0px 0px #0F0D0B;
+}
+
+.brutal-btn.src-png { background: var(--primary); color: white; }
+.brutal-btn.src-svg { background: var(--accent); color: #0F0D0B; }
